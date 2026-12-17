@@ -12,6 +12,7 @@ resource "azurerm_network_interface" "this" {
 }
 
 resource "azurerm_linux_virtual_machine" "this" {
+  #checkov:skip=CKV_AZURE_50:Azure Monitor Linux Agent extension is intentionally installed for security telemetry
   name                            = var.name
   resource_group_name             = var.resource_group_name
   location                        = var.location

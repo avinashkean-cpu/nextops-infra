@@ -3,7 +3,6 @@ resource "azurerm_virtual_network" "this" {
   location            = var.location
   resource_group_name = var.resource_group_name
   address_space       = var.address_space
-  dns_servers         = length(var.dns_servers) > 0 ? var.dns_servers : null
 
   dynamic "ddos_protection_plan" {
     for_each = var.ddos_protection_plan_id != null ? [var.ddos_protection_plan_id] : []
@@ -14,6 +13,12 @@ resource "azurerm_virtual_network" "this" {
   }
 
   tags = var.tags
+}
+
+resource "azurerm_virtual_network_dns_servers" "this" {
+  count              = length(var.dns_servers) > 0 ? 1 : 0
+  virtual_network_id = azurerm_virtual_network.this.id
+  dns_servers        = var.dns_servers
 }
 
 resource "azurerm_monitor_diagnostic_setting" "this" {
