@@ -1,0 +1,13 @@
+framework:
+  - terraform
+  - secrets
+directory:
+  - modules
+  - environment
+compact: true
+quiet: false
+download-external-modules: false
+soft-fail: false
+skip-check:
+  # EncryptionAtHost requires explicit Azure subscription feature registration and is enabled in prod
+  - CKV_AZURE_151

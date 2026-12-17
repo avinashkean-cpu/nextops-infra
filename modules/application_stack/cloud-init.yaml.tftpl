@@ -1,0 +1,47 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+
+packages:
+  - nginx
+  - unattended-upgrades
+  - fail2ban
+  - ufw
+
+write_files:
+  - path: /etc/nginx/sites-available/default
+    permissions: "0644"
+    content: |
+      server {
+          listen 80 default_server;
+          listen [::]:80 default_server;
+
+          server_tokens off;
+          add_header X-Frame-Options "SAMEORIGIN" always;
+          add_header X-Content-Type-Options "nosniff" always;
+          add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+          location /health {
+              access_log off;
+              default_type application/json;
+              return 200 '{"status":"healthy","environment":"${environment}"}';
+          }
+
+          location / {
+              default_type application/json;
+              return 200 '{"app":"${project_name}","environment":"${environment}","status":"running"}';
+          }
+      }
+
+runcmd:
+  - systemctl enable unattended-upgrades
+  - systemctl restart unattended-upgrades
+  - systemctl enable fail2ban
+  - systemctl restart fail2ban
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow 80/tcp
+  - ufw allow 22/tcp
+  - ufw --force enable
+  - systemctl enable nginx
+  - systemctl restart nginx

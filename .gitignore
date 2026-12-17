@@ -1,0 +1,21 @@
+# Terraform local state and cache directories
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Secret variable files (never commit sensitive tfvars)
+*.secret.tfvars
+secrets.tfvars
+*.pem
+*.key
+*.pfx
